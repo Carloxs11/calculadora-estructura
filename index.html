@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de estructura Meta Ads · Carlos Guti</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04060E;--navy:#0A1433;--blue:#1F5CFF;--y:#FFD400;--soft:#C9D2EA;--mut:#8E98B3;--card:#0F1B44;--line:rgba(120,150,255,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;line-height:1.45;padding:20px 16px 40px}
+.w{max-width:620px;margin:0 auto}
+.top{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:"Archivo Black";font-size:30px;line-height:1.05;margin:16px 0 8px}
+h1 span{color:var(--y)}
+.lead{color:var(--soft);font-size:15px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--y);margin-bottom:10px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+label small{font-weight:500;color:var(--mut)}
+.in{display:flex;align-items:center;background:#070C1F;border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.in input{flex:1;background:none;border:none;color:#fff;font-size:17px;font-weight:700;padding:11px 0;outline:none;width:100%}
+.in span{color:var(--mut);font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res{background:var(--y);color:#04060E;border-radius:14px;padding:18px;margin-bottom:14px}
+.res .big{font-family:"Archivo Black";font-size:46px;line-height:1}
+.res .lbl{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.res p{font-size:14px;margin-top:8px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-family:"Archivo Black";font-size:22px}
+.kpi span{font-size:12px;color:var(--soft)}
+.rec{font-size:14px;color:var(--soft)}
+.rec b{color:#fff}
+.rec li{margin:7px 0 7px 18px}
+.tag{display:inline-block;background:var(--blue);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.src{font-size:12px;color:var(--mut);margin-top:10px}
+.cta{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}
+.foot{font-size:12px;color:var(--mut);margin-top:16px;text-align:center}
+</style></head><body><div class="w">
+<div class="top">Carlos Guti · Meta Ads Mastery 2.0</div>
+<h1>¿Cuántos conjuntos puede <span>sostener</span> tu presupuesto?</h1>
+<p class="lead">Meta recomienda unas 50 conversiones por semana en cada conjunto de anuncios para que aprenda. Mete tus números y te digo cuántos conjuntos puedes tener y cómo lo montaría yo.</p>
+
+<div class="card"><h2>Tus números</h2>
+  <label>Presupuesto diario total en la cuenta</label>
+  <div class="in"><input id="b" type="number" inputmode="decimal" value="100"><span>€/día</span></div>
+  <label>Coste por resultado actual <small>(coste por compra o por lead)</small></label>
+  <div class="in"><input id="c" type="number" inputmode="decimal" value="20"><span>€</span></div>
+  <label>Conjuntos de anuncios activos ahora mismo</label>
+  <div class="in"><input id="a" type="number" inputmode="decimal" value="6"><span>conjuntos</span></div>
+</div>
+
+<div class="res"><div class="lbl">Conjuntos que tu presupuesto puede sostener</div><div class="big" id="n">–</div><p id="nt"></p></div>
+<div class="grid">
+  <div class="kpi"><b id="conv">–</b><span>conversiones a la semana con tu presupuesto</span></div>
+  <div class="kpi"><b id="per">–</b><span>conversiones/semana que le llegan hoy a cada conjunto</span></div>
+  <div class="kpi"><b id="min">–</b><span>presupuesto diario para que 1 conjunto llegue a 50</span></div>
+  <div class="kpi"><b id="act">–</b><span>presupuesto diario para tus conjuntos actuales</span></div>
+</div>
+
+<div class="card"><span class="tag">Cómo lo montaría yo</span><ul class="rec" id="rec"></ul></div>
+
+<div class="card"><h2>La fórmula</h2>
+  <p class="rec"><b>Presupuesto semanal ÷ (coste por resultado × 50) = número máximo de conjuntos.</b></p>
+  <p class="rec" style="margin-top:8px">Según el análisis de Meta, los conjuntos por debajo de ese umbral salieron de media un 28 % más caros por compra. Meta también recomienda agrupar los cambios en una sola edición y dejar la campaña quieta después.</p>
+  <p class="src">Fuente: Meta for Business, «Peak Season 2026: You Don’t Beat The Auction. You Brief It.» (21/10/2026).</p>
+</div>
+<a class="cta" href="https://www.skool.com/meta-ads-mastery-carlosguti/">Aprende a estructurar campañas en Meta Ads Mastery 2.0</a>
+<p class="foot">Calculadora de Carlos Guti · @carlosgutii11 · Orientativa: usa el coste por resultado de los últimos 7–14 días.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const e=v=>isFinite(v)?Math.round(v).toLocaleString('es-ES')+' €':'–';
+const d1=v=>isFinite(v)?v.toLocaleString('es-ES',{maximumFractionDigits:1}):'–';
+function calc(){
+  const b=+$('b').value||0,c=+$('c').value||0,a=Math.max(0,Math.round(+$('a').value||0));
+  if(!b||!c){return}
+  const sem=b*7,conv=sem/c,max=sem/(c*50),n=Math.floor(max);
+  $('n').textContent=n<1?'0':n;
+  $('conv').textContent=d1(conv);
+  $('per').textContent=a?d1(conv/a):'–';
+  $('min').textContent=e(c*50/7);
+  $('act').textContent=a?e(c*50/7*a):'–';
+  let t,r=[];
+  if(n<1){
+    t='Con '+d1(conv)+' conversiones a la semana no llegas a 50 ni en un solo conjunto.';
+    r.push('<b>Un solo conjunto de anuncios</b>, público amplio, con todos tus creativos dentro.');
+    r.push('Si quieres que aprenda antes, valora <b>optimizar a un evento anterior</b> (añadir al carrito o iniciar pago) hasta que tengas volumen de compras. Es mi recomendación, no una regla de Meta.');
+    r.push('Para llegar a 50 compras/semana en un conjunto necesitarías unos <b>'+e(c*50/7)+' al día</b>.');
+  }else if(n<=2){
+    t='Te da para '+n+(n===1?' conjunto':' conjuntos')+'. Más que eso y cada uno aprende con menos datos.';
+    r.push('<b>Una campaña con '+n+(n===1?' conjunto':' conjuntos')+'</b> y público amplio. La segmentación la hace el creativo.');
+    r.push('Dentro, <b>varios conceptos distintos</b> (ángulos, formatos), no diez versiones del mismo anuncio.');
+  }else{
+    t='Tu presupuesto aguanta hasta '+n+' conjuntos con 50 conversiones a la semana cada uno.';
+    r.push('Hasta <b>'+n+' conjuntos</b>. Uno por ángulo o por público muy distinto, no por pequeñas variaciones.');
+    r.push('Deja <b>al menos 1 conjunto amplio</b> con tus mejores creativos para escalar.');
+  }
+  if(a>n){r.push('Hoy tienes <b>'+a+' activos</b>: te sobran '+(a-Math.max(n,1))+'. Agrupa los que buscan lo mismo en un solo conjunto.');}
+  r.push('Si cambias algo, <b>cámbialo todo de una vez</b> y no toques la campaña en una semana.');
+  $('nt').textContent=t;$('rec').innerHTML=r.map(x=>'<li>'+x+'</li>').join('');
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
